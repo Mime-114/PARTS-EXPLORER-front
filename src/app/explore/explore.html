@@ -1,0 +1,43 @@
+<div class="explore-container">
+  <!-- Encabezado -->
+  <div class="header">
+    <h1>PARTS EXPLORER</h1>
+<div class="user-info">
+  <span>{{ userName }}</span>
+ <img src="assets/imagenes/usuario.png" alt="User" class="avatar">
+</div>
+
+  </div>
+
+  <!-- Barra de búsqueda -->
+  <div class="search-bar">
+    <input 
+      type="text" 
+      placeholder="Modelo Electrodoméstico" 
+      class="search-input"
+      [(ngModel)]="searchModel"
+      (keyup.enter)="onSearch()"
+      autocomplete="off">
+    <button class="search-button" (click)="onSearch()">
+      Buscar
+    </button>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="content-wrapper">
+    <!-- Descripción -->
+    <div class="description-box">
+           <p>
+        Normalmente, el número de modelo de un electrodoméstico se encuentra en una etiqueta ubicada en la parte trasera del equipo. En lavadoras de carga frontal, también es común encontrarlo en el marco interno de la puerta, al abrir. Este dato suele estar claramente identificado con la palabra "Modelo" o "Modelo" en la etiqueta.
+      </p>
+      <p>
+        En la siguiente imagen verás un ejemplo de la etiqueta.
+      </p>
+    </div>
+
+    <!-- Carrusel de imágenes -->
+<div class="image-slider">
+  <img [src]="currentImage" alt="Imagen dinámica" class="slider-image" />
+</div>
+  </div>
+</div>

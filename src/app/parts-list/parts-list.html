@@ -1,0 +1,100 @@
+<div class="parts-container">
+  <!-- Encabezado -->
+  <div class="header">
+    <h1>PARTS EXPLORER</h1>
+    <div class="user-info">
+      <span>{{ userName }}</span>
+      <img src="assets/imagenes/usuario.png" alt="User" class="avatar">
+    </div>
+
+  </div>
+
+  <!-- Filtros: Marca y Modelo -->
+  <div class="filters">
+    <div class="filter-item">
+      <label>Marca:</label>
+      <input type="text" [value]="brand" readonly class="filter-input">
+    </div>
+    <div class="filter-item">
+      <label>Modelo:</label>
+      <input type="text" [value]="model" readonly class="filter-input">
+    </div>
+  </div>
+
+  <!-- Barra de búsqueda de repuestos -->
+  <div class="search-bar">
+    <input 
+      type="text" 
+      placeholder="Buscar Repuesto" 
+      class="search-input"
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="onSearchPart()"
+      autocomplete="off">
+    <button class="search-button" (click)="onSearchPart()">
+      Buscar
+    </button>
+  </div>
+
+  <!-- Contador de partes -->
+  <div style="color: red; font-weight: bold;">
+    Partes encontradas: {{ filteredParts.length }}
+  </div>
+
+  <!-- Mensaje si no hay partes -->
+  <div *ngIf="filteredParts.length === 0" class="no-parts-message">
+    No se encontraron repuestos para "{{ searchTerm }}".
+  </div>
+
+  <!-- GRID DE TARJETAS -->
+  <div class="parts-grid" *ngIf="filteredParts.length > 0">
+    <button 
+   class="part-card" 
+    *ngFor="let part of filteredParts"
+    type="button"
+    (click)="onPartClick(part)">
+
+      <!-- Imagen del repuesto -->
+      <div class="part-image-wrapper">
+        <img 
+          [src]="part.image || 'assets/imagenes/usuario.png'" 
+          [alt]="part.name">
+      </div>
+
+      <!-- Nombre corto abajo -->
+      <div class="part-name">
+        {{ part.name }}
+      </div>
+
+      <!-- Overlay (tooltip) al pasar el mouse -->
+      <div class="part-overlay">
+        <div class="overlay-title">{{ part.name }}</div>
+
+        <div class="overlay-line">
+          <span class="overlay-label">Marca:</span>
+          <span>{{ brand }}</span>
+        </div>
+
+        <div class="overlay-line">
+          <span class="overlay-label">Compatibilidad:</span>
+          <span>{{ model }}</span>
+        </div>
+
+        <div class="overlay-line">
+          <span class="overlay-label">N° Parte:</span>
+          <span>{{ part.partNumber }}</span>
+        </div>
+
+        <div class="overlay-line">
+          <span class="overlay-label">Descripción:</span>
+          <span>{{ part.description }}</span>
+        </div>
+
+        <div class="overlay-line">
+          <span class="overlay-label">Reemplazo:</span>
+          <span>{{ part.replacement }}</span>
+        </div>
+      </div>
+
+    </button>
+  </div>
+</div>
